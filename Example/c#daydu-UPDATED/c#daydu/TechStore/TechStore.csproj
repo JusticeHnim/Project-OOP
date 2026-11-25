@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProjectGuid>{7B3E2C41-5A9D-4F1E-9C2B-8D6A1E0F4B73}</ProjectGuid>
+    <OutputType>Exe</OutputType>
+    <RootNamespace>TechStore</RootNamespace>
+    <AssemblyName>TechStore</AssemblyName>
+    <TargetFrameworkVersion>v4.7</TargetFrameworkVersion>
+    <LangVersion>7.3</LangVersion>
+    <FileAlignment>512</FileAlignment>
+    <AutoGenerateBindingRedirects>true</AutoGenerateBindingRedirects>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+    <Reference Include="Microsoft.CSharp" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="DAOs\ICustomerDao.cs" />
+    <Compile Include="DAOs\IEmployeeDao.cs" />
+    <Compile Include="DAOs\IOrderDao.cs" />
+    <Compile Include="DAOs\IProductDao.cs" />
+    <Compile Include="DAOs\IStoreDao.cs" />
+    <Compile Include="DAOs\Impl\CustomerDaoInMemoryImpl.cs" />
+    <Compile Include="DAOs\Impl\EmployeeDaoInMemoryImpl.cs" />
+    <Compile Include="DAOs\Impl\OrderDaoInMemoryImpl.cs" />
+    <Compile Include="DAOs\Impl\ProductDaoInMemoryImpl.cs" />
+    <Compile Include="DAOs\Impl\StoreDaoInMemoryImpl.cs" />
+    <Compile Include="Events\OrderCompletedHandler.cs" />
+    <Compile Include="Events\OrderEventArgs.cs" />
+    <Compile Include="Interfaces\IDiscountable.cs" />
+    <Compile Include="Interfaces\IReturnable.cs" />
+    <Compile Include="Models\Category.cs" />
+    <Compile Include="Models\Customers\Customer.cs" />
+    <Compile Include="Models\Customers\RegularCustomer.cs" />
+    <Compile Include="Models\Customers\VipCustomer.cs" />
+    <Compile Include="Models\Employees\Employee.cs" />
+    <Compile Include="Models\Employees\Manager.cs" />
+    <Compile Include="Models\Employees\Salesman.cs" />
+    <Compile Include="Models\Orders\Order.cs" />
+    <Compile Include="Models\Orders\OrderItem.cs" />
+    <Compile Include="Models\Orders\OrderStatus.cs" />
+    <Compile Include="Models\Products\Accessory.cs" />
+    <Compile Include="Models\Products\Laptop.cs" />
+    <Compile Include="Models\Products\Product.cs" />
+    <Compile Include="Models\Products\SmartPhone.cs" />
+    <Compile Include="Models\Products\Tablet.cs" />
+    <Compile Include="Models\Stores\Store.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Services\StoreService.cs" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="App.config" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+</Project>
