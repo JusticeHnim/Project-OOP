@@ -6,5 +6,6 @@ namespace ClinicManagement.Models
 {
     internal class NhanVien
     {
+        private
     }
 }
