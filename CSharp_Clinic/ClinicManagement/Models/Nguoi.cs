@@ -7,25 +7,25 @@ namespace ClinicManagement.Models
 {
     public abstract class Nguoi
     {
-        //fields
+        
         private string hoTen;
-        private string ma;
+        private string maNguoi;
         private DateTime ngaySinh;
-        public enum Sex { Nam, Nu, Khac }
-        private Sex gioiTinh;
+        public enum GioiTinh { Nam, Nu, Khac }
+        private GioiTinh gioiTinh;
         private string soDienThoai;
         private string diaChi;
 
-        // Properties
+        
         public string HoTen
         {
             get{ return this.hoTen; }
             set{this.hoTen= value; }
         }
-        public string Ma
+        public string MaNguoi
         {
-            get { return this.ma; }
-            set { this.ma = value; }
+            get { return this.maNguoi; }
+            set { this.maNguoi = value; }
         }
         public DateTime NgaySinh
         {
@@ -43,31 +43,36 @@ namespace ClinicManagement.Models
             get { return this.diaChi; }
             set { this.diaChi = value; }
         }
-        public Sex GioiTinh
+        public GioiTinh GioiTinh
         {
             get { return this.gioiTinh; }
             set { this.gioiTinh = value; }
         }
 
-        // Constructor
-        public Nguoi(string ma,string hoTen, DateTime ngaySinh, Sex gioiTinh, string soDienThoai, string diaChi)
+        
+        public Nguoi()
         {
-            this.ma= ma;
+       
+        }
+        public Nguoi(string maNguoi,string hoTen, DateTime ngaySinh, GioiTinh gioiTinh, string soDienThoai, string diaChi)
+        {
+            this.maNguoi= maNguoi;
             this.hoTen = hoTen;
             this.ngaySinh=ngaySinh;
             this.gioiTinh=gioiTinh;
             this.soDienThoai=soDienThoai;
             this.diaChi=diaChi;
         }
-     public override string ToString()
+        ~Nguoi() { }
+        public override string ToString()
         {
-            return $"Mã: {Ma}\n" +
+            return $"Mã: {MaNguoi}\n" +
                    $"Họ tên: {HoTen}\n" +
                    $"Ngày sinh: {NgaySinh:dd/MM/yyyy}\n" +
-                   $"Giới tính: {gioiTinh}\n" +
+                   $"Giới tính: {GioiTinh}\n" +
                    $"SĐT: {SoDienThoai}\n" +
                    $"Địa chỉ: {DiaChi}";
-
         }
+
     }
 }
