@@ -4,7 +4,7 @@ using System.Threading.Tasks;
 using System.Text;
 using System.Linq;
 
-namespace CSharp_Patient.Models
+namespace ClinicManagement.Models
 {
     public class BenhNhan : Nguoi
     {
@@ -34,11 +34,7 @@ namespace CSharp_Patient.Models
             set { this.ngayDangKy = value; }
         }
 
-        public BenhNhan()
-        {
-            
-        }
-        public BenhNhan(string manguoi, string hoten, GioiTinh gioitinh, DateTime ngaysinh, string sodienthoai, string diachi, string mabaohiemyte, string tiensubenh, string diung, DateTime ngaydangky) : base( manguoi, hoten, gioitinh, ngaysinh, sodienthoai, diachi)
+        public BenhNhan(string ma, string hoten, DateTime ngaysinh, Sex gioitinh, string sodienthoai, string diachi, string mabaohiemyte, string tiensubenh, string diung, DateTime ngaydangky) : base( ma, hoten, ngaysinh, gioitinh, sodienthoai, diachi)
         {
             this.maBaoHiemYTe = mabaohiemyte;
             this.tienSuBenh = tiensubenh;
@@ -51,5 +47,35 @@ namespace CSharp_Patient.Models
             
         }
 
+        public override string ToString()
+        {
+            return $"{base.ToString()}\n" +
+                   $"Mã bảo hiểm: {MaBaoHiemYTe}\n" +
+                   $"Tiền sử bệnh: {TienSuBenh}\n" +
+                   $"Dị ứng: {DiUng}\n" +
+                   $"Ngày đăng ký: {NgayDangKy}";
+        }
+
+        //Check voi phan cong da giao
+        public string HienThiThongTin()
+        {
+            return ToString();
+        }        
+
+        public void CapNhatThongTin(string? sodienthoai = null, string? diachi = null, string? mabaohiemyte = null, string? tiensubenh = null, string? diung = null)
+        {
+            //Doi voi nhung thong tin khong cho de trong thi su dung !string.IsNullOrWhiteSpace()
+            if(sodienthoai != null) this.SoDienThoai = sodienthoai;
+            if(diachi != null)  this.DiaChi = diachi;
+            if(mabaohiemyte != null)    this.MaBaoHiemYTe = mabaohiemyte;
+            if(tiensubenh != null)  this.TienSuBenh = tiensubenh;
+            if(diung != null)   this.DiUng = diung;
+        }
+
+        public void DangKyBenhNhan()
+        {
+            this.ngayDangKy = DateTime.Today;
+        }
+        //Dang sai dinh dang ngay thang nam check sua lai
     }
 }
