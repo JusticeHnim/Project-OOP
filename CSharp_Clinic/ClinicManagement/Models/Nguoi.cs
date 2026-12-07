@@ -67,6 +67,7 @@ namespace ClinicManagement.Models
                    $"Giới tính: {gioiTinh}\n" +
                    $"SĐT: {SoDienThoai}\n" +
                    $"Địa chỉ: {DiaChi}";
+
         }
     }
 }
