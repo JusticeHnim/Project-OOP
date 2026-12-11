@@ -11,8 +11,8 @@ namespace ClinicManagement.Models
         private string hoTen;
         private string maNguoi;
         private DateTime ngaySinh;
-        public enum GioiTinh { Nam, Nu, Khac }
-        private GioiTinh gioiTinh;
+        public enum Sex { Nam, Nu, Khac }
+        private Sex gioiTinh;
         private string soDienThoai;
         private string diaChi;
 
@@ -43,7 +43,7 @@ namespace ClinicManagement.Models
             get { return this.diaChi; }
             set { this.diaChi = value; }
         }
-        public GioiTinh GioiTinh
+        public Sex GioiTinh
         {
             get { return this.gioiTinh; }
             set { this.gioiTinh = value; }
@@ -54,7 +54,7 @@ namespace ClinicManagement.Models
         {
        
         }
-        public Nguoi(string maNguoi,string hoTen, DateTime ngaySinh, GioiTinh gioiTinh, string soDienThoai, string diaChi)
+        public Nguoi(string maNguoi,string hoTen, DateTime ngaySinh, Sex gioiTinh, string soDienThoai, string diaChi)
         {
             this.maNguoi= maNguoi;
             this.hoTen = hoTen;

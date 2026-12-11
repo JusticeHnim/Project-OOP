@@ -33,7 +33,7 @@ namespace ClinicManagement.Models
 
         public BacSi() : base() { }
 
-        public BacSi(string maNguoi, string hoTen, DateTime ngaySinh, GioiTinh gioiTinh, string soDienThoai, string diaChi, DateTime ngayVaoLam, decimal luongCoBan, string maKhoa, string trangThai, string chuyenMon,string soChungChiHanhNghe,string hocVi) : base(maNguoi, hoTen, ngaySinh, gioiTinh, soDienThoai, diaChi, ngayVaoLam, luongCoBan,maKhoa,trangThai)
+        public BacSi(string maNguoi, string hoTen, DateTime ngaySinh, Sex gioiTinh, string soDienThoai, string diaChi, DateTime ngayVaoLam, decimal luongCoBan, string maKhoa, string trangThai, string chuyenMon,string soChungChiHanhNghe,string hocVi) : base(maNguoi, hoTen, ngaySinh, gioiTinh, soDienThoai, diaChi, ngayVaoLam, luongCoBan,maKhoa,trangThai)
         {
             this.chuyenMon = chuyenMon;
             this.soChungChiHanhNghe = soChungChiHanhNghe;

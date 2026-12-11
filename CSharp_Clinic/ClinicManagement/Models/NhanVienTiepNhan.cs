@@ -26,7 +26,7 @@ namespace ClinicManagement.Models
 
 
         public NhanVienTiepNhan() { }
-        public NhanVienTiepNhan(string maNguoi, string hoTen, DateTime ngaySinh, GioiTinh gioiTinh, string soDienThoai, string diaChi, DateTime ngayVaoLam, decimal luongCoBan, string maKhoa, string trangThai,string quayTiepNhan,string caLamViec):base(maNguoi, hoTen, ngaySinh, gioiTinh, soDienThoai, diaChi, ngayVaoLam, luongCoBan, maKhoa, trangThai)
+        public NhanVienTiepNhan(string maNguoi, string hoTen, DateTime ngaySinh, Sex gioiTinh, string soDienThoai, string diaChi, DateTime ngayVaoLam, decimal luongCoBan, string maKhoa, string trangThai,string quayTiepNhan,string caLamViec):base(maNguoi, hoTen, ngaySinh, gioiTinh, soDienThoai, diaChi, ngayVaoLam, luongCoBan, maKhoa, trangThai)
         {
             this.quayTiepNhan = quayTiepNhan;
             this.caLamViec = caLamViec;
@@ -36,7 +36,7 @@ namespace ClinicManagement.Models
         
         public override decimal TinhLuong()
         {
-            return LuongCoBan * 1.2;
+            return LuongCoBan * 1.2m;
         }
         public override string ToString()
         {

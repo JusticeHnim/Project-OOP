@@ -52,13 +52,29 @@ namespace ClinicManagement.Models
         }
         ~PhongKham() { }
 
-        public void CapNhatTrangThai()
+        public void CapNhatTrangThai(string trangThai)
         {
-
+            Console.WriteLine("Cap nhat trang thai phong:");
+            if (trangThai=="Bao tri"||trangThai=="Dang su dung"||trangThai=="Trong")
+            {
+                this.trangThai = trangThai;
+            }
+            else
+            {
+                Console.WriteLine("Trang thai khong hop le.");
+            }
         }
         public bool KiemTraPhongTrong()
         {
             return this.trangThai == "Trong";
+        }
+        public override string ToString()
+        {
+            return $"Mã Phòng: {MaPhong}\n" +
+                   $"Tên Phòng: {TenPhong}\n" +
+                   $"Loại Phòng: {LoaiPhong}\n" +
+                   $"Mã Khoa: {MaKhoa}\n" +
+                   $"Trạng Thái: {TrangThai}\n";
         }
     }
 }

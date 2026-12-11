@@ -37,7 +37,7 @@ namespace ClinicManagement.Models
 
 
         public NhanVien() : base() { }
-        public NhanVien(string maNguoi, string hoTen, DateTime ngaySinh,GioiTinh gioiTinh, string soDienThoai, string diaChi,DateTime ngayVaoLam, decimal luongCoBan,string maKhoa, string trangThai): base(maNguoi, hoTen, ngaySinh, gioiTinh, soDienThoai, diaChi)
+        public NhanVien(string maNguoi, string hoTen, DateTime ngaySinh,Sex gioiTinh, string soDienThoai, string diaChi,DateTime ngayVaoLam, decimal luongCoBan,string maKhoa, string trangThai): base(maNguoi, hoTen, ngaySinh, gioiTinh, soDienThoai, diaChi)
         {
             this.ngayVaoLam = ngayVaoLam;
             this.luongCoBan = luongCoBan;
@@ -48,7 +48,7 @@ namespace ClinicManagement.Models
 
         public abstract decimal TinhLuong();
 
-        public virtual void CapNhatThongTin(string hoTen, DateTime ngaySinh, GioiTinh gioiTinh,string soDienThoai, string diaChi,decimal luongCoBan, string maKhoa, string trangThai)
+        public virtual void CapNhatThongTin(string hoTen, DateTime ngaySinh, Sex gioiTinh,string soDienThoai, string diaChi,decimal luongCoBan, string maKhoa, string trangThai)
         {
             HoTen = hoTen;
             NgaySinh = ngaySinh;

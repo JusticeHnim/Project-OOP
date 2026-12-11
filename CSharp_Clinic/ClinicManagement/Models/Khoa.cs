@@ -55,12 +55,11 @@ namespace ClinicManagement.Models
             this.soDienThoai = soDienThoai;
         }
 
-        public string ToString()
+        public override string ToString()
         {
             return $"Mã Khoa: {MaKhoa}\n" +
                    $"Tên Khoa: {TenKhoa}\n" +
                    $"Mô Tả: {MoTa}\n" +
-                   $"Giới tính: {GioiTinh}\n" +
                    $"SĐT: {SoDienThoai}\n";
         }
     }
