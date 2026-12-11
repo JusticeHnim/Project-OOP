@@ -5,11 +5,35 @@ class ChiTietDonThuoc():
         self.machitiet=machitiet
         self.madon=madon
         self.mathuoc=mathuoc
-        self.soluong=int(soluong)
+        self.soluong=soluong
         self.lieudung=lieudung
-        self.solanmoingay=int(solanmoingay)
-        self.songaydung=int(songaydung)
+        self.solanmoingay=solanmoingay
+        self.songaydung=songaydung
         self.ghichu=ghichu
+
+    @property
+    def soluong(self):
+        return self._soluong
+
+    @soluong.setter
+    def soluong(self,value):
+        self._soluong=int(value)
+
+    @property
+    def solanmoingay(self):
+        return self._solanmoingay
+
+    @solanmoingay.setter
+    def solanmoingay(self,value):
+        self._solanmoingay=int(value)
+
+    @property
+    def songaydung(self):
+        return self._songaydung
+
+    @songaydung.setter
+    def songaydung(self,value):
+        self._songaydung=int(value)
 
     def KiemTraHopLe(self):
         if(not self.machitiet or not self.mathuoc):
@@ -30,11 +54,25 @@ class DonThuoc():
         self.maphieukham=maphieukham
         self.ngayke=ngayke
         self.mabacsi=mabacsi
+        self._trangthai=trangthai
         self.trangthai=trangthai
         if danhsachchitiet is None:
             self.danhsachchitiet=[]
         else:
             self.danhsachchitiet=danhsachchitiet
+
+    @property
+    def trangthai(self):
+        return self._trangthai
+
+    @trangthai.setter
+    def trangthai(self,value):
+        danhsachhople=["ChoPhat","DaPhat","DaHuy"]
+        if(value not in danhsachhople):
+            raise ValueError("Trang thai don thuoc khong hop le")
+        if(hasattr(self,"_trangthai") and self._trangthai=="DaPhat" and value=="ChoPhat"):
+            raise ValueError("Don da phat khong the quay lai ChoPhat")
+        self._trangthai=value
 
     def ThemChiTiet(self,chitiet:ChiTietDonThuoc):
         if not isinstance(chitiet,ChiTietDonThuoc):
@@ -53,11 +91,6 @@ class DonThuoc():
                 return
 
     def CapNhatTrangThai(self,trangthaimoi):
-        danhsachhople=["ChoPhat","DaPhat","DaHuy"]
-        if(trangthaimoi not in danhsachhople):
-            raise ValueError("Trang thai don thuoc khong hop le")
-        if(self.trangthai=="DaPhat" and trangthaimoi=="ChoPhat"):
-            raise ValueError("Don da phat khong the quay lai ChoPhat")
         self.trangthai=trangthaimoi
 
     def __str__(self):

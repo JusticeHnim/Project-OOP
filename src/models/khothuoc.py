@@ -3,10 +3,28 @@ class KhoThuoc():
         self.makho=makho
         self.tenkho=tenkho
         self.vitri=vitri
-        if danhsachthuoc is None:
-            self.danhsachthuoc=[]
+        self.danhsachthuoc=danhsachthuoc
+
+    @property
+    def tenkho(self):
+        return self._tenkho
+
+    @tenkho.setter
+    def tenkho(self,value):
+        if(not value):
+            raise ValueError("Ten kho khong duoc rong")
+        self._tenkho=value
+
+    @property
+    def danhsachthuoc(self):
+        return self._danhsachthuoc
+
+    @danhsachthuoc.setter
+    def danhsachthuoc(self,value):
+        if value is None:
+            self._danhsachthuoc=[]
         else:
-            self.danhsachthuoc=danhsachthuoc
+            self._danhsachthuoc=value
 
     def ThemThuoc(self,thuoc):
         if(self.TimThuoc(thuoc.mathuoc) is not None):

@@ -6,11 +6,32 @@ class GiaoDichThanhToan():
         self.mathanhtoan=mathanhtoan
         self.mahoadon=mahoadon
         self.phuongthuc=phuongthuc
-        self.sotien=Decimal(str(sotien))
+        self.sotien=sotien
         self.ngaythanhtoan=ngaythanhtoan
         self.trangthai=trangthai
         self.mathamchieu=mathamchieu
         self.nganhang=nganhang
+
+    @property
+    def sotien(self):
+        return self._sotien
+
+    @sotien.setter
+    def sotien(self,value):
+        tien=Decimal(str(value))
+        if(tien<0):
+            raise ValueError("So tien khong duoc am")
+        self._sotien=tien
+
+    @property
+    def trangthai(self):
+        return self._trangthai
+
+    @trangthai.setter
+    def trangthai(self,value):
+        if(value not in ["ChuaThanhToan","DaThanhToan","ThatBai"]):
+            raise ValueError("Trang thai thanh toan khong hop le")
+        self._trangthai=value
 
     def __str__(self):
         return f"Ma TT : {self.mathanhtoan} - Ma HD : {self.mahoadon} - Phuong thuc : {self.phuongthuc} - So tien : {self.sotien} - Trang thai : {self.trangthai}"
@@ -18,8 +39,19 @@ class GiaoDichThanhToan():
 class ThanhToanTienMat(GiaoDichThanhToan,ThanhToan):
     def __init__(self,mathanhtoan,mahoadon,ngaythanhtoan,sotiennhan,tonghoadon):
         super().__init__(mathanhtoan,mahoadon,"TienMat",tonghoadon,ngaythanhtoan,"ChuaThanhToan")
-        self.sotiennhan=Decimal(str(sotiennhan))
+        self.sotiennhan=sotiennhan
         self.tienthua=Decimal("0")
+
+    @property
+    def sotiennhan(self):
+        return self._sotiennhan
+
+    @sotiennhan.setter
+    def sotiennhan(self,value):
+        tien=Decimal(str(value))
+        if(tien<0):
+            raise ValueError("So tien nhan khong duoc am")
+        self._sotiennhan=tien
 
     def TinhTienThua(self,tonghoadon):
         tong=Decimal(str(tonghoadon))

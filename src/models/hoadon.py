@@ -2,19 +2,47 @@ from decimal import Decimal
 
 class ChiTietHoaDon():
     def __init__(self,machitiet,mahoadon,loaiphi,madoituong,tenkhoanphi,soluong,dongia):
-        danhsachloaiphi=["KHAM","DICH_VU","THUOC"]
-        if(loaiphi not in danhsachloaiphi):
-            raise ValueError("Loai phi phai la KHAM, DICH_VU hoac THUOC")
         self.machitiet=machitiet
         self.mahoadon=mahoadon
         self.loaiphi=loaiphi
         self.madoituong=madoituong
         self.tenkhoanphi=tenkhoanphi
-        self.soluong=int(soluong)
-        self.dongia=Decimal(str(dongia))
-        if(self.soluong<=0 or self.dongia<0):
-            raise ValueError("So luong phai lon hon 0 va don gia khong duoc am")
+        self.soluong=soluong
+        self.dongia=dongia
         self.thanhtien=self.TinhThanhTien()
+
+    @property
+    def loaiphi(self):
+        return self._loaiphi
+
+    @loaiphi.setter
+    def loaiphi(self,value):
+        danhsachloaiphi=["KHAM","DICH_VU","THUOC"]
+        if(value not in danhsachloaiphi):
+            raise ValueError("Loai phi phai la KHAM, DICH_VU hoac THUOC")
+        self._loaiphi=value
+
+    @property
+    def soluong(self):
+        return self._soluong
+
+    @soluong.setter
+    def soluong(self,value):
+        sl=int(value)
+        if(sl<=0):
+            raise ValueError("So luong phai lon hon 0 va don gia khong duoc am")
+        self._soluong=sl
+
+    @property
+    def dongia(self):
+        return self._dongia
+
+    @dongia.setter
+    def dongia(self,value):
+        gia=Decimal(str(value))
+        if(gia<0):
+            raise ValueError("So luong phai lon hon 0 va don gia khong duoc am")
+        self._dongia=gia
 
     def TinhThanhTien(self):
         self.thanhtien=Decimal(str(self.soluong))*self.dongia
@@ -35,6 +63,16 @@ class HoaDon():
         else:
             self.danhsachchitiet=danhsachchitiet
         self.tongtien=self.TinhTongTien()
+
+    @property
+    def trangthai(self):
+        return self._trangthai
+
+    @trangthai.setter
+    def trangthai(self,value):
+        if(value not in ["ChuaThanhToan","DaThanhToan"]):
+            raise ValueError("Trang thai hoa don khong hop le")
+        self._trangthai=value
 
     def ThemKhoanPhi(self,chitiet:ChiTietHoaDon):
         if not isinstance(chitiet,ChiTietHoaDon):
@@ -57,8 +95,6 @@ class HoaDon():
         return self.tongtien
 
     def CapNhatTrangThai(self,trangthaimoi):
-        if(trangthaimoi not in ["ChuaThanhToan","DaThanhToan"]):
-            raise ValueError("Trang thai hoa don khong hop le")
         self.trangthai=trangthaimoi
 
     def HienThiHoaDon(self):
