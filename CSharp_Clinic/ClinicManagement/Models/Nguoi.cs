@@ -8,13 +8,13 @@ namespace ClinicManagement.Models
     public abstract class Nguoi
     {
         
-        private string hoTen;
-        private string maNguoi;
+        private string hoTen ="";
+        private string maNguoi ="";
         private DateTime ngaySinh;
         public enum Sex { Nam, Nu, Khac }
         private Sex gioiTinh;
-        private string soDienThoai;
-        private string diaChi;
+        private string soDienThoai ="";
+        private string diaChi ="";
 
         
         public string HoTen
