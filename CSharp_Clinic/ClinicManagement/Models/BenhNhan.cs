@@ -62,14 +62,17 @@ namespace ClinicManagement.Models
             return ToString();
         }        
 
-        public void CapNhatThongTin(string? sodienthoai = null, string? diachi = null, string? mabaohiemyte = null, string? tiensubenh = null, string? diung = null)
+        public void CapNhatThongTin(string? hoten = null, DateTime? ngaysinh = null, Sex? gioitinh = null,string? sodienthoai = null, string? diachi = null, string? mabaohiemyte = null, string? tiensubenh = null, string? diung = null)
         {
             //Doi voi nhung thong tin khong cho de trong thi su dung !string.IsNullOrWhiteSpace()
-            if(sodienthoai != null) this.SoDienThoai = sodienthoai;
-            if(diachi != null)  this.DiaChi = diachi;
-            if(mabaohiemyte != null)    this.MaBaoHiemYTe = mabaohiemyte;
-            if(tiensubenh != null)  this.TienSuBenh = tiensubenh;
-            if(diung != null)   this.DiUng = diung;
+            if(!string.IsNullOrWhiteSpace(hoten)) this.HoTen = hoten;
+            if(ngaysinh != null) this.NgaySinh = ngaysinh.Value;
+            if(gioitinh != null) this.GioiTinh = gioitinh.Value;
+            if(!string.IsNullOrWhiteSpace(sodienthoai)) this.SoDienThoai = sodienthoai;
+            if(!string.IsNullOrWhiteSpace(diachi))  this.DiaChi = diachi;
+            if(mabaohiemyte != null) this.MaBaoHiemYTe = mabaohiemyte;
+            if(tiensubenh != null) this.TienSuBenh = tiensubenh;
+            if(diung != null) this.DiUng = diung;
         }
 
         public void DangKyBenhNhan()

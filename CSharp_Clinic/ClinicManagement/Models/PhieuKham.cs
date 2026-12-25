@@ -89,13 +89,7 @@ namespace ClinicManagement.Models
         // Xem xet
         public void TaoPhieuKham()
         {
-            this.maPhieu = "";
-            this.maBenhNhan = "";
-            this.maBacSi = "";
-            this.maKhoa = "";
-            this.maPhong = "";
             this.ngayKham = DateTime.Today;
-            this.lyDoKham = "";
             this.trangThai = "ChoKham";
         }
 
