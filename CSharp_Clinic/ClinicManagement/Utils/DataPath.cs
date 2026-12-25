@@ -1,4 +1,8 @@
+<<<<<<< HEAD
 using System;
+=======
+﻿using System;
+>>>>>>> cc34c7d43a4754a1d21099404532b3f1320eafd3
 using System.IO;
 
 namespace ClinicManagement.Utils
@@ -20,4 +24,8 @@ namespace ClinicManagement.Utils
             throw new DirectoryNotFoundException("Khong tim thay thu muc SharedData");
         }
     }
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> cc34c7d43a4754a1d21099404532b3f1320eafd3

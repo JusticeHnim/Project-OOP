@@ -7,4 +7,9 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Folder Include="Menus\" />
+    <Folder Include="Services\" />
+  </ItemGroup>
+
 </Project>

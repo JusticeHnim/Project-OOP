@@ -15,7 +15,7 @@ namespace ClinicManagement.Repositories
         public BenhNhanRepository()
         {
             danhSach = CsvLoader.Load(path, Header,
-                c => new BenhNhan(c, c, CsvConvert.ToDate(c), CsvConvert.ToGioiTinh(c), c, c, c, c, c, CsvConvert.ToDate(c)));
+                c => new BenhNhan(c[0], c[1], CsvConvert.ToDate(c[2]), CsvConvert.ToGioiTinh(c[3]), c[4], c[5], c[6], c[7], c[8], CsvConvert.ToDate(c[9])));
         }
 
         public List<BenhNhan> GetAll() => new List<BenhNhan>(danhSach);

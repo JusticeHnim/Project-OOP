@@ -77,18 +77,29 @@ namespace ClinicManagement.Models
                    $"Ghi chu: {this.ghiChu}";
         }
 
-        //Bo sung
+        //Chuan hoa du lieu
         public void ThemChanDoan()
         {
-            
+            if(string.IsNullOrWhiteSpace(this.maChanDoan)) throw new ArgumentException("Khogn de ma chan doan trong.");
+            this.maChanDoan.Trim();
+            if(string.IsNullOrWhiteSpace(this.maPhieu)) throw new ArgumentException("Khong de ma phieu trong.");
+            this.maPhieu.Trim();
+            if(string.IsNullOrWhiteSpace(this.trieuChung)) throw new ArgumentException("Khong de thong tin trieu chung trong.");
+            this.trieuChung.Trim();
+            if(string.IsNullOrWhiteSpace(this.ketQuaKham)) throw new ArgumentException("Khong de ket qua kham trong.");
+            this.ketQuaKham.Trim();
+            if(string.IsNullOrWhiteSpace(this.tenBenh)) throw new ArgumentException("Khong de thong tin ten benh trong.");
+            this.tenBenh.Trim();
+            if(string.IsNullOrWhiteSpace(this.ghiChu)) this.ghiChu = "";
+            else this.ghiChu.Trim();
         }
 
-        public void CapNhatChanDoan(string trieuchungmoi, string ketquakhammoi, string tenbenhmoi, string ghichumoi)
+        public void CapNhatChanDoan(ChanDoan chanDoan)
         {
-            this.trieuChung = trieuchungmoi;
-            this.ketQuaKham = ketquakhammoi;
-            this.tenBenh = tenbenhmoi;
-            this.ghiChu = ghichumoi;
+            if(!string.IsNullOrWhiteSpace(chanDoan.trieuChung)) this.trieuChung = chanDoan.trieuChung.Trim();
+            if(!string.IsNullOrWhiteSpace(chanDoan.ketQuaKham)) this.ketQuaKham = chanDoan.ketQuaKham.Trim();
+            if(!string.IsNullOrWhiteSpace(chanDoan.tenBenh)) this.tenBenh = chanDoan.tenBenh.Trim();
+            if(!string.IsNullOrWhiteSpace(chanDoan.ghiChu))this.ghiChu = chanDoan.ghiChu.Trim();
         }
 
         public string HienThiChanDoan()
