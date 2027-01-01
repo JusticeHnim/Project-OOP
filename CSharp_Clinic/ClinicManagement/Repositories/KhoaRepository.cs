@@ -1,5 +1,5 @@
-﻿using System.Collections.Generic;
-using System.Linq;
+﻿using System;
+using System.Collections.Generic;
 using ClinicManagement.Interfaces;
 using ClinicManagement.Models;
 using ClinicManagement.Utils;
@@ -10,51 +10,111 @@ namespace ClinicManagement.Repositories
     {
         private static readonly string[] Header = { "MaKhoa", "TenKhoa", "MoTa", "SoDienThoai" };
         private readonly string path = DataPath.Get("Khoa.csv");
-        private readonly List<Khoa> danhSach;
+        private readonly List<Khoa> danhSach = new List<Khoa>();
 
         public KhoaRepository()
         {
-            // Doc loi thi nem ngoai le ngay, repository khong duoc tao ra
-            // => khong bao gio ghi de file bang danh sach rong.
-            danhSach = CsvLoader.Load(path, Header,
-                c => new Khoa(c[0], c[1], c[2], c[3]));          // dong CSV -> object
+            List<string[]> cacDong = CsvHelper.ReadRows(path, Header);
+            for (int i = 0; i < cacDong.Count; i++)
+            {
+                string[] c = cacDong[i];
+                try
+                {
+                    Khoa khoa = new Khoa(c[0], c[1], c[2], c[3]);
+                    danhSach.Add(khoa);
+                }
+                catch (Exception ex)
+                {
+                    throw new Exception("Loi doc Khoa.csv, dong du lieu thu " + (i + 1) + ": " + ex.Message);
+                }
+            }
         }
 
-        public List<Khoa> GetAll() => new List<Khoa>(danhSach);   // tra ban sao
+        public List<Khoa> GetAll()
+        {
+            return new List<Khoa>(danhSach);
+        }
 
-        public Khoa GetById(string id) => danhSach.FirstOrDefault(k => k.MaKhoa == id);
+        public Khoa GetById(string id)
+        {
+            foreach (Khoa k in danhSach)
+            {
+                if (k.MaKhoa == id)
+                    return k;
+            }
+            return null;
+        }
 
         public void Add(Khoa khoa)
         {
             danhSach.Add(khoa);
-            try { SaveAll(danhSach); }
-            catch { danhSach.Remove(khoa); throw; }               // ghi loi thi hoan tac
+            try
+            {
+                SaveAll(danhSach);
+            }
+            catch
+            {
+                // Ghi file loi thi go ra khoi danhSach de khong bi lech voi file.
+                danhSach.Remove(khoa);
+                throw;
+            }
         }
 
-        public void Update(Khoa khoa)
+        public void Update(Khoa khoaMoi)
         {
-            int i = danhSach.FindIndex(k => k.MaKhoa == khoa.MaKhoa);
-            if (i < 0) throw new KeyNotFoundException($"Khong tim thay khoa {khoa.MaKhoa}");
-            Khoa cu = danhSach[i];
-            danhSach[i] = khoa;
-            try { SaveAll(danhSach); }
-            catch { danhSach[i] = cu; throw; }
+            for (int i = 0; i < danhSach.Count; i++)
+            {
+                if (danhSach[i].MaKhoa == khoaMoi.MaKhoa)
+                {
+                    Khoa cu = danhSach[i];
+                    danhSach[i] = khoaMoi;
+                    try
+                    {
+                        SaveAll(danhSach);
+                    }
+                    catch
+                    {
+                        danhSach[i] = cu;
+                        throw;
+                    }
+                    return;
+                }
+            }
+            throw new Exception("Khong tim thay khoa: " + khoaMoi.MaKhoa);
         }
 
         public void Delete(string id)
         {
-            int i = danhSach.FindIndex(k => k.MaKhoa == id);
-            if (i < 0) throw new KeyNotFoundException($"Khong tim thay khoa {id}");
-            Khoa cu = danhSach[i];
-            danhSach.RemoveAt(i);
-            try { SaveAll(danhSach); }
-            catch { danhSach.Insert(i, cu); throw; }
+            for (int i = 0; i < danhSach.Count; i++)
+            {
+                if (danhSach[i].MaKhoa == id)
+                {
+                    Khoa cu = danhSach[i];
+                    danhSach.RemoveAt(i);
+                    try
+                    {
+                        SaveAll(danhSach);
+                    }
+                    catch
+                    {
+                        danhSach.Insert(i, cu);
+                        throw;
+                    }
+                    return;
+                }
+            }
+            throw new Exception("Khong tim thay khoa: " + id);
         }
 
         public void SaveAll(List<Khoa> list)
         {
-            CsvHelper.WriteRows(path, Header,
-                list.Select(k => new[] { k.MaKhoa, k.TenKhoa, k.MoTa, k.SoDienThoai })); // object -> dong CSV
+            List<string[]> rows = new List<string[]>();
+            foreach (Khoa k in list)
+            {
+                string[] dong = new string[] { k.MaKhoa, k.TenKhoa, k.MoTa, k.SoDienThoai };
+                rows.Add(dong);
+            }
+            CsvHelper.WriteRows(path, Header, rows);
         }
     }
 }
