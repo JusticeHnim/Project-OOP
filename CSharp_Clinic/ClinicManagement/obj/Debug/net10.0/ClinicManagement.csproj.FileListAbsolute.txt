@@ -1,0 +1,15 @@
+C:\Users\LENOVO\Downloads\ProJ_OOp\CSharp_Clinic\ClinicManagement\bin\Debug\net10.0\ClinicManagement.exe
+C:\Users\LENOVO\Downloads\ProJ_OOp\CSharp_Clinic\ClinicManagement\bin\Debug\net10.0\ClinicManagement.deps.json
+C:\Users\LENOVO\Downloads\ProJ_OOp\CSharp_Clinic\ClinicManagement\bin\Debug\net10.0\ClinicManagement.runtimeconfig.json
+C:\Users\LENOVO\Downloads\ProJ_OOp\CSharp_Clinic\ClinicManagement\bin\Debug\net10.0\ClinicManagement.dll
+C:\Users\LENOVO\Downloads\ProJ_OOp\CSharp_Clinic\ClinicManagement\bin\Debug\net10.0\ClinicManagement.pdb
+C:\Users\LENOVO\Downloads\ProJ_OOp\CSharp_Clinic\ClinicManagement\obj\Debug\net10.0\ClinicManagement.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\LENOVO\Downloads\ProJ_OOp\CSharp_Clinic\ClinicManagement\obj\Debug\net10.0\ClinicManagement.AssemblyInfoInputs.cache
+C:\Users\LENOVO\Downloads\ProJ_OOp\CSharp_Clinic\ClinicManagement\obj\Debug\net10.0\ClinicManagement.AssemblyInfo.cs
+C:\Users\LENOVO\Downloads\ProJ_OOp\CSharp_Clinic\ClinicManagement\obj\Debug\net10.0\ClinicManagement.csproj.CoreCompileInputs.cache
+C:\Users\LENOVO\Downloads\ProJ_OOp\CSharp_Clinic\ClinicManagement\obj\Debug\net10.0\ClinicManagement.sourcelink.json
+C:\Users\LENOVO\Downloads\ProJ_OOp\CSharp_Clinic\ClinicManagement\obj\Debug\net10.0\ClinicManagement.dll
+C:\Users\LENOVO\Downloads\ProJ_OOp\CSharp_Clinic\ClinicManagement\obj\Debug\net10.0\refint\ClinicManagement.dll
+C:\Users\LENOVO\Downloads\ProJ_OOp\CSharp_Clinic\ClinicManagement\obj\Debug\net10.0\ClinicManagement.pdb
+C:\Users\LENOVO\Downloads\ProJ_OOp\CSharp_Clinic\ClinicManagement\obj\Debug\net10.0\ClinicManagement.genruntimeconfig.cache
+C:\Users\LENOVO\Downloads\ProJ_OOp\CSharp_Clinic\ClinicManagement\obj\Debug\net10.0\ref\ClinicManagement.dll
