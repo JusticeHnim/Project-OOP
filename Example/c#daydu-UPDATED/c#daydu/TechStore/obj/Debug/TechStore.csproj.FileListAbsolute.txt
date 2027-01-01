@@ -1,7 +1,0 @@
-C:\Users\Admin\Downloads\c#daydu-UPDATED\c#daydu\TechStore\bin\Debug\TechStore.exe.config
-C:\Users\Admin\Downloads\c#daydu-UPDATED\c#daydu\TechStore\bin\Debug\TechStore.exe
-C:\Users\Admin\Downloads\c#daydu-UPDATED\c#daydu\TechStore\bin\Debug\TechStore.pdb
-C:\Users\Admin\Downloads\c#daydu-UPDATED\c#daydu\TechStore\obj\Debug\TechStore.csproj.AssemblyReference.cache
-C:\Users\Admin\Downloads\c#daydu-UPDATED\c#daydu\TechStore\obj\Debug\TechStore.csproj.CoreCompileInputs.cache
-C:\Users\Admin\Downloads\c#daydu-UPDATED\c#daydu\TechStore\obj\Debug\TechStore.exe
-C:\Users\Admin\Downloads\c#daydu-UPDATED\c#daydu\TechStore\obj\Debug\TechStore.pdb
