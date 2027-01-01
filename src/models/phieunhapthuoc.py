@@ -30,6 +30,13 @@ class PhieuNhapThuoc():
             raise ValueError("Don gia nhap khong duoc am")
         self._dongianhap=dongia
 
+    def TaoPhieuNhap(self):
+        if(not self.mathuoc):
+            return False
+        if(not self.ngaynhap):
+            return False
+        return True
+
     def TinhTongTien(self):
         return self.dongianhap*Decimal(str(self.soluongnhap))
 
